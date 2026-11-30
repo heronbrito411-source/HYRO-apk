@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#111111"><meta name="description" content="HYRO — registre seus treinos e acompanhe sua evolução.">
+<link rel="manifest" href="manifest.json"><link rel="icon" href="icon.svg" type="image/svg+xml">
+<title>HYRO — Treinos</title><link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar"><div class="brand"><img src="logo.svg" alt="" class="brand-icon">HYRO<span>.</span></div><div class="top-actions"><span id="today"></span><button class="icon-btn" id="installBtn" hidden aria-label="Instalar aplicativo">↓</button></div></header>
+<main>
+<section class="hero"><div><p class="eyebrow">SEU DESEMPENHO, SOB CONTROLE</p><h1>Treine com<br><span>propósito.</span></h1><p class="muted">Registre. Evolua. Repita.</p></div><div class="hero-mark"><img src="logo.svg" alt="H com halter vertical"></div></section>
+<nav class="tabs" aria-label="Navegação principal">
+<button class="tab active" data-tab="inicio">Início</button><button class="tab" data-tab="treino">Treino</button><button class="tab" data-tab="rotinas">Rotinas</button><button class="tab" data-tab="biblioteca">Exercícios</button><button class="tab" data-tab="evolucao">Evolução</button>
+</nav>
+<section id="inicio" class="view active">
+<div class="section-head"><div><p class="eyebrow">PAINEL</p><h2>Visão geral</h2></div><button class="primary small" data-go="treino">+ Treinar</button></div>
+<div class="stats"><article class="stat"><span>Treinos registrados</span><strong id="statWorkouts">0</strong><small>no total</small></article><article class="stat"><span>Exercícios</span><strong id="statExercises">0</strong><small>na biblioteca</small></article><article class="stat"><span>Sequência</span><strong id="statStreak">0</strong><small>dias consecutivos</small></article></div>
+<div class="panel"><div class="section-head"><div><p class="eyebrow">ACESSO RÁPIDO</p><h3>O que vamos fazer?</h3></div></div><div class="quick-grid"><button class="quick" data-go="treino"><b>＋</b><span>Iniciar treino</span></button><button class="quick" data-go="rotinas"><b>▤</b><span>Montar rotina</span></button><button class="quick" data-go="biblioteca"><b>⌕</b><span>Buscar aparelho</span></button><button class="quick" data-go="evolucao"><b>↗</b><span>Ver evolução</span></button></div></div>
+<div class="panel"><div class="section-head"><div><p class="eyebrow">RECENTES</p><h3>Últimos treinos</h3></div></div><div id="recentList" class="empty">Seus treinos registrados aparecerão aqui.</div></div>
+</section>
+<section id="treino" class="view">
+<div class="section-head"><div><p class="eyebrow">REGISTRO</p><h2>Meu treino</h2></div><span class="live-dot">● PRONTO</span></div>
+<div class="panel">
+<label for="workoutName">Nome do treino</label><input id="workoutName" placeholder="Ex.: PUSH, PULL, LOWER">
+<label for="workoutDate">Data</label><input id="workoutDate" type="date">
+<label for="exerciseSelect">Adicionar exercício</label><div class="inline"><select id="exerciseSelect"></select><button id="addExercise" class="secondary">Adicionar</button></div>
+<div id="activeExercises" class="exercise-stack"><p class="empty">Adicione exercícios para começar.</p></div>
+<div class="restbox"><div><p class="eyebrow">DESCANSO</p><strong id="timerDisplay">01:30</strong></div><div class="timer-controls"><button class="secondary" id="timerMinus">−15s</button><button class="primary" id="timerStart">Iniciar</button><button class="secondary" id="timerPlus">+15s</button><button class="secondary" id="timerReset">↺</button></div></div>
+<button id="saveWorkout" class="primary full">Salvar treino</button>
+</div>
+</section>
+<section id="rotinas" class="view">
+<div class="section-head"><div><p class="eyebrow">PLANEJAMENTO</p><h2>Minhas rotinas</h2></div><button class="primary small" id="newRoutine">+ Nova rotina</button></div>
+<div class="panel" id="routineForm" hidden><h3>Montar rotina</h3><label>Nome da rotina</label><input id="routineName" placeholder="Ex.: Minha divisão semanal"><label>Dia da semana</label><select id="routineDay"><option>Segunda-feira</option><option>Terça-feira</option><option>Quarta-feira</option><option>Quinta-feira</option><option>Sexta-feira</option><option>Sábado</option><option>Domingo</option></select><label>Exercícios (segure Ctrl para selecionar vários no computador)</label><select id="routineExercises" multiple size="6"></select><button class="primary full" id="saveRoutine">Salvar dia da rotina</button></div>
+<div id="routineList" class="stack empty">Crie sua primeira rotina semanal.</div>
+</section>
+<section id="biblioteca" class="view">
+<div class="section-head"><div><p class="eyebrow">CATÁLOGO</p><h2>Exercícios</h2></div><button class="primary small" id="newExercise">+ Cadastrar</button></div>
+<div class="search"><span>⌕</span><input id="searchExercise" placeholder="Pesquisar exercício ou aparelho..."></div>
+<div class="filter-grid"><div><label for="groupFilter">Grupo muscular</label><select id="groupFilter"><option>Todos</option><option>Peito</option><option>Costas</option><option>Pernas</option><option>Ombros</option><option>Bíceps</option><option>Tríceps</option><option>Abdômen/Core</option><option>Panturrilha</option><option>Antebraço</option><option>Cardio</option></select></div><div><label for="typeFilter">Equipamento / tipo</label><select id="typeFilter"><option>Todos</option><option>Pesos Livres</option><option>Máquinas</option><option>Cabos / Polias</option><option>Peso Corporal / Calistenia</option><option>Cardio e Ergômetros</option></select></div></div>
+<div id="exerciseList" class="exercise-grid"></div>
+<div class="panel" id="exerciseForm" hidden><h3>Novo exercício</h3><label>Nome</label><input id="exName" placeholder="Ex.: Supino máquina"><label>Grupo muscular</label><select id="exGroup"><option>Peito</option><option>Costas</option><option>Ombros</option><option>Bíceps</option><option>Tríceps</option><option>Pernas</option><option>Abdômen/Core</option><option>Panturrilha</option><option>Antebraço</option><option>Glúteos</option><option>Cardio</option><option>Outro</option></select><label>Equipamento / tipo</label><select id="exMachine"><option>Pesos Livres</option><option>Máquinas</option><option>Cabos / Polias</option><option>Peso Corporal / Calistenia</option><option>Cardio e Ergômetros</option></select><label>Foto do aparelho (opcional)</label><input id="exPhoto" type="file" accept="image/*"><button class="primary full" id="saveExercise">Salvar exercício</button></div>
+</section>
+<section id="evolucao" class="view">
+<div class="section-head"><div><p class="eyebrow">PROGRESSO</p><h2>Minha evolução</h2></div></div>
+<div class="panel"><h3>Fotos de evolução corporal</h3><p class="muted">As fotos ficam armazenadas somente neste aparelho.</p><label>Adicionar foto</label><input id="progressPhoto" type="file" accept="image/*"><label>Data da foto</label><input id="progressDate" type="date"><button id="saveProgress" class="primary full">Salvar foto</button><div id="photoGrid" class="photo-grid"></div></div>
+<div class="panel"><h3>Histórico de treinos</h3><div id="historyList" class="empty">Nenhum treino salvo ainda.</div></div>
+</section>
+</main>
+<footer><span class="footer-brand"><img src="logo.svg" alt=""> HYRO<span>.</span></span><small>SEU TREINO. SUA EVOLUÇÃO.</small></footer>
+<div id="toast" role="status"></div>
+<script src="app.js"></script>
+</body></html>

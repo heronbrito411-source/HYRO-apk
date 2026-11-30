@@ -1,0 +1,19 @@
+HYRO — versão inicial instalável (ícone H + halter atualizado)
+
+COMO PUBLICAR E INSTALAR:
+1. Extraia o ZIP.
+2. Envie todos os arquivos e pastas para um repositório GitHub.
+3. No GitHub, entre em Settings > Pages.
+4. Em Build and deployment, escolha Deploy from a branch.
+5. Selecione a branch main e a pasta /(root), depois Save.
+6. Aguarde a publicação e abra o endereço HTTPS no Chrome do Android.
+7. No menu do Chrome, escolha "Instalar app" ou "Adicionar à tela inicial".
+
+DADOS:
+- Treinos, rotinas, exercícios e fotos são guardados localmente no navegador do aparelho.
+- Não há conta, servidor ou assinatura.
+- Não limpe os dados do navegador sem exportar/guardar suas informações. Esta versão inicial ainda não tem sincronização ou backup na nuvem.
+- As fotos são comprimidas antes de serem salvas para reduzir o espaço ocupado.
+
+IMPORTANTE:
+Esta é uma primeira versão PWA, não um APK nativo. Funciona no Android pelo navegador e pode ser instalada. Para a Play Store, será necessário preparar uma versão Android empacotada (por exemplo, com Trusted Web Activity ou Capacitor) e cumprir as exigências atuais da loja.

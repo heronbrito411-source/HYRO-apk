@@ -1,0 +1,19 @@
+{
+  "name": "HYRO — Treinos e Evolução",
+  "short_name": "HYRO",
+  "description": "Registre seus treinos e acompanhe sua evolução.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0b0b0c",
+  "theme_color": "#111111",
+  "lang": "pt-BR",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
